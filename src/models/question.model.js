@@ -68,6 +68,7 @@ const Question = sequelize.define(
       type: DataTypes.ENUM(
         'qbank',
         'recall',
+        'recall_subjectwise',
         'mock',
         'previous_year'
       ),

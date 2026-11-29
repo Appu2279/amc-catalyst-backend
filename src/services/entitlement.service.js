@@ -212,7 +212,7 @@ const sampleCounts = async () => {
     Question.count({
       where: { is_active: true, source_type: ['qbank', 'previous_year'], ...sampleClause },
     }),
-    Question.count({ where: { is_active: true, source_type: 'recall', ...sampleClause } }),
+    Question.count({ where: { is_active: true, source_type: ['recall', 'recall_subjectwise'], ...sampleClause } }),
     MockTest.count({ where: { is_free: true, is_published: true } }),
   ]);
 
