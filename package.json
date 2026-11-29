@@ -19,6 +19,7 @@
     "referral:backfill": "node scripts/backfill-referral-codes.js",
     "db:set-exam-domains": "node scripts/set-exam-domains.js",
     "db:migrate-practice-scope": "node scripts/migrate-practice-scope.js",
+    "db:migrate-recall-subjectwise": "node scripts/migrate-recall-subjectwise.js",
     "flashcards:grant-existing": "node scripts/grant-section-to-subscribers.js --section=flashcards",
     "online-classes:grant-existing": "node scripts/grant-section-to-subscribers.js --section=online_classes",
     "mocks:export": "node scripts/export-mock-tests.js",

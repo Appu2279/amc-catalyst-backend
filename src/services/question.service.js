@@ -279,6 +279,7 @@ const STUDENT_QUESTION_ATTRIBUTES = { exclude: ['explanation', 'created_by', 'im
 const SOURCE_TYPE_SECTIONS = Object.freeze({
   qbank: SECTIONS.QBANK,
   recall: SECTIONS.RECALL,
+  recall_subjectwise: SECTIONS.RECALL,
   mock: SECTIONS.MOCKS,
   previous_year: SECTIONS.QBANK,
 });
