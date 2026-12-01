@@ -28,6 +28,8 @@ import ReferralCode from './referralCode.model.js';
 import Referral from './referral.model.js';
 import ReferralReward from './referralReward.model.js';
 import LiveExam from './liveExam.model.js';
+import SimulatorStation from './simulatorStation.model.js';
+import SimulatorPage from './simulatorPage.model.js';
 
 // 🔗 Relationships
 
@@ -222,4 +224,6 @@ export {
   Referral,
   ReferralReward,
   LiveExam,
+  SimulatorStation,
+  SimulatorPage,
 };

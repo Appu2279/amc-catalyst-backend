@@ -28,6 +28,8 @@ import {
   Subject,
   LiveExam,
   User,
+  SimulatorStation,
+  SimulatorPage,
 } from '../src/models/index.js';
 
 const MODELS = [
@@ -36,6 +38,9 @@ const MODELS = [
   ['payment_claims', PaymentClaim],
   // Live (scheduled, results-later) exams. Undo: DROP TABLE live_exams;
   ['live_exams', LiveExam],
+  // Clinical simulator. Undo: DROP TABLE simulator_stations, simulator_pages;
+  ['simulator_stations', SimulatorStation],
+  ['simulator_pages', SimulatorPage],
 ];
 
 /**

@@ -78,6 +78,14 @@ services:
       # Change them in .env and run `up -d api` — no rebuild.
       ONLINE_CLASS_WHATSAPP_URL: ${ONLINE_CLASS_WHATSAPP_URL}
       ONLINE_CLASS_TELEGRAM_URL: ${ONLINE_CLASS_TELEGRAM_URL}
+      # Clinical simulator live AI. Optional: without the key it answers from
+      # the stored bank only. Change in .env and run `up -d api`.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      SIM_TURN_MODEL: ${SIM_TURN_MODEL:-claude-haiku-5-5}
+      SIM_REPORT_MODEL: ${SIM_REPORT_MODEL:-claude-haiku-5-5}
+      SIM_BANK_MODEL: ${SIM_BANK_MODEL:-claude-opus-5-5}
+      SIM_AI_TURNS_PER_DAY: ${SIM_AI_TURNS_PER_DAY:-30}
+      SIM_AI_REPORTS_PER_DAY: ${SIM_AI_REPORTS_PER_DAY:-3}
     expose:
       - '3000'
     depends_on:

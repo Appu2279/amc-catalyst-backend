@@ -19,6 +19,8 @@ export const SECTIONS = Object.freeze({
   // Only the plans with live online classes (AMC Full Course) tick this; it
   // unlocks the class WhatsApp and Telegram groups.
   ONLINE_CLASSES: 'online_classes',
+  // The AI clinical (OSCE) simulator, a separate full-screen space.
+  CLINICAL_SIMULATOR: 'clinical_simulator',
 });
 
 export const SECTION_KEYS = Object.freeze(Object.values(SECTIONS));
