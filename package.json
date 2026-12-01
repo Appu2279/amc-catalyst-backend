@@ -24,13 +24,18 @@
     "online-classes:grant-existing": "node scripts/grant-section-to-subscribers.js --section=online_classes",
     "mocks:export": "node scripts/export-mock-tests.js",
     "mocks:import": "node scripts/import-mock-tests.js",
-    "mocks:import:api": "node scripts/import-mock-tests-api.js"
+    "mocks:import:api": "node scripts/import-mock-tests-api.js",
+    "simulator:import": "node scripts/simulator-import.js",
+    "simulator:build-bank": "node scripts/simulator-build-bank.js",
+    "simulator:grant-existing": "node scripts/grant-section-to-subscribers.js --section=clinical_simulator",
+    "test:simulator": "node --test src/services/simulatorBank.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
     "@aws-sdk/client-s3": "^3.1124.0",
     "@supabase/supabase-js": "^2.104.1",
     "bcrypt": "^6.0.0",

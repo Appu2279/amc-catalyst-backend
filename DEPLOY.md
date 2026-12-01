@@ -299,6 +299,59 @@ docker compose -f docker-compose.prod.yml run --rm api npm run online-classes:gr
 `--apply` prints the exact undo command — save it. To change a link later,
 edit `.env` and run `docker compose -f docker-compose.prod.yml up -d api`.
 
+**Clinical simulator release** (adds the `clinical_simulator` section,
+`/api/simulator/*` and two new tables, `simulator_stations` and
+`simulator_pages`; nothing existing changes). Before cut-over, add to `.env`
+(optional: without the key the simulator answers only from the stored bank and
+students mark themselves):
+
+```bash
+ANTHROPIC_API_KEY=<key>
+# optional, these are the defaults
+SIM_TURN_MODEL=claude-haiku-5-5
+SIM_REPORT_MODEL=claude-haiku-5-5
+SIM_AI_TURNS_PER_DAY=30
+SIM_AI_REPORTS_PER_DAY=3
+```
+
+The bank teaches itself: a live Haiku answer to a stand-alone patient
+question is saved as pending, and goes live for everyone once a later
+student's similar question gets an answer with the same facts. Only question
+and answer text are stored (self-introductions are stripped). To wipe what a
+station learned: `npm run simulator:build-bank -- --clear-learned --apply --only=<id>`.
+
+Run `db:create-new` with the other checks (it creates the two tables). Then
+load the simulator. On your machine, build it with the simulator's own
+`tools/assemble.py` (it writes `website_voice_simulator/`), copy that folder
+and the simulator's `library/` folder to the server, and import (dry run
+first; the import adds a new page row, so deleting the newest
+`simulator_pages` row rolls the page back):
+
+```bash
+scp -r website_voice_simulator library <server>:~/sim/
+docker compose -f docker-compose.prod.yml run --rm -v ~/sim:/sim api npm run simulator:import -- --build=/sim/website_voice_simulator --library=/sim/library
+docker compose -f docker-compose.prod.yml run --rm -v ~/sim:/sim api npm run simulator:import -- --build=/sim/website_voice_simulator --library=/sim/library --apply
+```
+
+Optional (skipped at launch: the self-learning bank replaces it), one-off,
+needs the key (one Opus request per station, roughly US$20–40 for 130 stations): have the AI write the full answer bank so far
+fewer questions need a live AI call. Safe to interrupt and re-run; undo with
+`-- --clear --apply`.
+
+```bash
+docker compose -f docker-compose.prod.yml run --rm api npm run simulator:build-bank -- --apply
+```
+
+Finally tick **Clinical simulator** on the chosen plans in Admin → Courses, and
+for students who already hold those plans (dry run, then `--apply`):
+
+```bash
+docker compose -f docker-compose.prod.yml run --rm api npm run simulator:grant-existing -- --course-ids=<ids>
+```
+
+After each new simulator batch, rebuild and re-run `simulator:import` (keeps
+AI-built entries), then `simulator:build-bank -- --apply` for the new stations.
+
 **Faster notes release** (compressed note PDFs and resized covers for slow
 networks). No database change. The image now includes Python and PyMuPDF, so
 `build api` takes a minute longer. Originals in S3 are never modified; the

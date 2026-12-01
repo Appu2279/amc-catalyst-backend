@@ -236,4 +236,5 @@ const SECTION_LABELS = Object.freeze({
   [SECTIONS.MOCKS]: 'mock exams',
   [SECTIONS.FLASHCARDS]: 'flashcards',
   [SECTIONS.ONLINE_CLASSES]: 'the online classes',
+  [SECTIONS.CLINICAL_SIMULATOR]: 'the clinical simulator',
 });

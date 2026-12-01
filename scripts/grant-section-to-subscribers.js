@@ -41,6 +41,7 @@ let SECTION;
 const NPM_SCRIPTS = Object.freeze({
   flashcards: 'flashcards:grant-existing',
   online_classes: 'online-classes:grant-existing',
+  clinical_simulator: 'simulator:grant-existing',
 });
 
 const getIdList = (name) => {
