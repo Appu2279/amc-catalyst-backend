@@ -8,6 +8,14 @@ export const listPublishedTests = async (req, res) => {
   }
 };
 
+export const listMyAttempts = async (req, res) => {
+  try {
+    res.json(await AttemptService.listMyAttempts(req.user.id));
+  } catch (err) {
+    res.status(err.status || 500).json({ message: err.message });
+  }
+};
+
 export const getTestInfo = async (req, res) => {
   try {
     res.json(await AttemptService.getTestInfo(req.params.id));

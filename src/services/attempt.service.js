@@ -20,6 +20,27 @@ export const getTestInfo = async (id) => {
   return test;
 };
 
+/**
+ * The student's latest finished attempt and any unfinished one for each mock,
+ * so the list can offer "Review answers" instead of only a fresh start.
+ */
+export const listMyAttempts = async (userId) => {
+  const attempts = await UserMockAttempt.findAll({
+    where: { user_id: userId, status: ['in_progress', 'completed'] },
+    attributes: ['id', 'mock_test_id', 'status', 'score', 'total_correct', 'total_wrong',
+      'total_unanswered', 'completed_at', 'created_at'],
+    order: [['created_at', 'DESC']],
+  });
+
+  const byTest = {};
+  for (const attempt of attempts) {
+    const entry = (byTest[attempt.mock_test_id] ??= { in_progress: null, last_completed: null });
+    const key = attempt.status === 'completed' ? 'last_completed' : 'in_progress';
+    entry[key] ??= attempt;
+  }
+  return byTest;
+};
+
 export const startAttempt = async (user, testId) => {
   const test = await MockTest.findOne({ where: { id: testId, is_published: true } });
   if (!test) throw new AppError('Test not found', 404);
