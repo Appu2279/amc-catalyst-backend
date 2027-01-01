@@ -28,7 +28,8 @@
     "simulator:import": "node scripts/simulator-import.js",
     "simulator:build-bank": "node scripts/simulator-build-bank.js",
     "simulator:grant-existing": "node scripts/grant-section-to-subscribers.js --section=clinical_simulator",
-    "test:simulator": "node --test src/services/simulatorBank.test.js"
+    "test:simulator": "node --test src/services/simulatorBank.test.js",
+    "test:flashcards": "node --test src/content/flashcardDeck.test.js"
   },
   "keywords": [],
   "author": "",
