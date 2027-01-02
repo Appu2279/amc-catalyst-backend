@@ -8,6 +8,7 @@ import {
   unbanUser,
   removeUser,
   restoreUser,
+  resetPassword,
   grantPlan,
   revokeSubscription,
   extendSubscription,
@@ -28,6 +29,7 @@ router.post('/:id/ban', banUser);
 router.post('/:id/unban', unbanUser);
 router.delete('/:id', removeUser);
 router.post('/:id/restore', restoreUser);
+router.post('/:id/reset-password', resetPassword);
 
 // ── Plans ─────────────────────────────────────────────────────────────────────
 router.post('/:id/subscriptions', grantPlan);

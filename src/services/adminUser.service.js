@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+import bcrypt from 'bcrypt';
 import { Op } from 'sequelize';
 import { sequelize, User, Subscription, Course, PaymentClaim, Referral } from '../models/index.js';
 import { AppError } from '../utils/AppError.js';
@@ -131,12 +133,12 @@ export const getUser = async (userId) => {
 
 // ── Account actions ───────────────────────────────────────────────────────────
 
-/** Admins are never banned or removed from here — no one can lock out the admin team, or themselves. */
+/** Admin accounts are never changed from here — no one can lock out the admin team, or themselves. */
 const loadManageableUser = async (userId, adminId) => {
   const user = await User.findByPk(userId);
   if (!user) throw new AppError('User not found', 404);
   if (user.id === adminId) throw new AppError('You cannot do this to your own account', 400);
-  if (user.role === 'admin') throw new AppError('Admin accounts cannot be banned or removed', 400);
+  if (user.role === 'admin') throw new AppError('Admin accounts cannot be changed from here', 400);
   return user;
 };
 
@@ -193,6 +195,20 @@ export const restoreUser = async (userId) => {
   if (!user.deleted_at) throw new AppError('This user is not removed', 409);
   await user.update({ deleted_at: null });
   return getUser(user.id);
+};
+
+/**
+ * For students who forgot their password. The temporary one is random per reset,
+ * because a shared default would let anyone into a recently reset account. Only
+ * its hash is stored, so this response is the one chance to read it.
+ */
+export const resetPassword = async (userId, adminId) => {
+  const user = await loadManageableUser(userId, adminId);
+  if (user.deleted_at) throw new AppError('Restore this account before resetting its password', 409);
+
+  const temporaryPassword = randomBytes(5).toString('hex');
+  await user.update({ password: await bcrypt.hash(temporaryPassword, 10) });
+  return { temporary_password: temporaryPassword };
 };
 
 // ── Plan actions ──────────────────────────────────────────────────────────────
