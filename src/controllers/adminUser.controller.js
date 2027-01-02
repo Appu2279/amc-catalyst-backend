@@ -30,6 +30,8 @@ export const removeUser = handle((req) => AdminUserService.removeUser(req.params
 
 export const restoreUser = handle((req) => AdminUserService.restoreUser(req.params.id));
 
+export const resetPassword = handle((req) => AdminUserService.resetPassword(req.params.id, req.user.id));
+
 export const grantPlan = handle((req) =>
   AdminUserService.grantPlan(req.params.id, req.user.id, { course_id: req.body.course_id })
 );
